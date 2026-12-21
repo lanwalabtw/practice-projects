@@ -10,7 +10,6 @@
 - `comfort-otdyh-api/` — БД, REST API и админ-панель для турфирмы «КомфортОтдых» (Node.js + SQLite, OpenAPI 3.0)
 - `mobile-app-react/` — трекер задач и привычек «DayPulse» (React 19 + Vite + PWA)
 - `web-game/` — аркада «NEON ORBIT» (HTML5 Canvas + Web Audio API)
-- `presentation/` — презентация проектов (`index.html`)
 
 ## Быстрый запуск (Windows)
 
