@@ -1,0 +1,158 @@
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Чат и поддержка в реальном времени";
+    var userOrders = ViewBag.UserOrders as List<OrderDto> ?? new List<OrderDto>();
+    var communityMessages = ViewBag.CommunityMessages as List<ChatMessage> ?? new List<ChatMessage>();
+    var supportMessages = ViewBag.SupportMessages as List<ChatMessage> ?? new List<ChatMessage>();
+    var senderName = User.Identity?.Name ?? "Гость #" + Random.Shared.Next(100, 999);
+    var senderRole = User.FindFirstValue(ClaimTypes.Role) ?? "Guest";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="font-serif fw-bold mb-1">Live-чат кофейни и поддержка</h1>
+            <p class="text-muted mb-0">Работает на базе <strong>SignalR</strong> в реальном времени (откройте в двух вкладках для проверки).</p>
+        </div>
+        <span class="badge bg-success px-3 py-2 rounded-pill"><i class="bi bi-broadcast me-1"></i>SignalR Connected</span>
+    </div>
+
+    <div class="row g-4">
+        <!-- Чат 1: Общий чат пользователей в реальном времени -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100 d-flex flex-column">
+                <div class="card-header bg-dark text-white rounded-top-4 py-3">
+                    <h5 class="mb-0"><i class="bi bi-people-fill text-amber me-2"></i>Чат любителей кофе (Real-time)</h5>
+                </div>
+                <div class="card-body overflow-auto" id="communityBox" style="height: 360px; background: #faf7f4;">
+                    @foreach (var m in communityMessages)
+                    {
+                        <div class="mb-3">
+                            <div class="small fw-bold">
+                                @m.SenderName
+                                <span class="badge bg-secondary ms-1">@m.SenderRole</span>
+                                <span class="text-muted fw-normal ms-2">@m.SentAt.ToString("HH:mm")</span>
+                            </div>
+                            <div class="bg-white p-2 px-3 rounded-3 shadow-sm d-inline-block mt-1">@m.Text</div>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-white p-3">
+                    <div class="input-group">
+                        <input type="text" id="communityInput" class="form-control" placeholder="Написать в общий чат..." />
+                        <button type="button" id="btnSendCommunity" class="btn btn-coffee px-4">Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Чат 2: Служба поддержки с прикреплением заказа -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100 d-flex flex-column">
+                <div class="card-header bg-amber text-dark rounded-top-4 py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-headset me-2"></i>Служба поддержки (с прикреплением заказа)</h5>
+                </div>
+                <div class="card-body overflow-auto" id="supportBox" style="height: 360px; background: #faf7f4;">
+                    @if (!supportMessages.Any())
+                    {
+                        <div class="text-muted small text-center my-4">
+                            Выберите ваш заказ ниже и задайте вопрос оператору или бариста.
+                        </div>
+                    }
+                    @foreach (var m in supportMessages)
+                    {
+                        <div class="mb-3">
+                            <div class="small fw-bold">
+                                @m.SenderName
+                                <span class="badge bg-dark ms-1">@m.SenderRole</span>
+                                <span class="text-muted fw-normal ms-2">@m.SentAt.ToString("HH:mm")</span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(m.AttachedOrderSummary))
+                            {
+                                <div class="alert alert-warning py-1 px-2 small mb-1 mt-1">
+                                    <i class="bi bi-receipt me-1"></i><strong>Заказ:</strong> @m.AttachedOrderSummary
+                                </div>
+                            }
+                            <div class="bg-white p-2 px-3 rounded-3 shadow-sm d-inline-block mt-1">@m.Text</div>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-white p-3">
+                    <div class="mb-2">
+                        <select id="supportOrderSelect" class="form-select form-select-sm">
+                            <option value="">-- Прикрепить заказ к обращению (необязательно) --</option>
+                            @foreach (var o in userOrders)
+                            {
+                                <option value="@o.OrderNumber">Заказ @o.OrderNumber от @o.CreatedAt.ToString("dd.MM") — @o.Status (@o.TotalAmount.ToString("N0") ₽)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="supportInput" class="form-control" placeholder="Опишите ваш вопрос по заказу..." />
+                        <button type="button" id="btnSendSupport" class="btn btn-dark px-4">В поддержку</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script>
+        const currentSenderName = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(senderName));
+        const currentSenderRole = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(senderRole));
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/chatHub")
+            .withAutomaticReconnect()
+            .build();
+
+        function appendMsg(boxId, msg) {
+            const box = document.getElementById(boxId);
+            const wrapper = document.createElement("div");
+            wrapper.className = "mb-3";
+
+            let orderHtml = "";
+            if (msg.attachedOrderSummary) {
+                orderHtml = `<div class="alert alert-warning py-1 px-2 small mb-1 mt-1"><i class="bi bi-receipt me-1"></i><strong>Заказ:</strong> ${msg.attachedOrderSummary}</div>`;
+            }
+
+            wrapper.innerHTML = `
+                <div class="small fw-bold">
+                    ${msg.senderName} <span class="badge bg-secondary ms-1">${msg.senderRole}</span>
+                    <span class="text-muted fw-normal ms-2">${msg.sentAt}</span>
+                </div>
+                ${orderHtml}
+                <div class="bg-white p-2 px-3 rounded-3 shadow-sm d-inline-block mt-1">${msg.text}</div>
+            `;
+            box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        connection.on("ReceiveMessage", (msg) => {
+            if (msg.room === "community") appendMsg("communityBox", msg);
+            if (msg.room === "support") appendMsg("supportBox", msg);
+        });
+
+        connection.start().then(() => {
+            connection.invoke("JoinRoom", "community");
+            connection.invoke("JoinRoom", "support");
+        });
+
+        document.getElementById("btnSendCommunity").addEventListener("click", () => {
+            const input = document.getElementById("communityInput");
+            if (!input.value.trim()) return;
+            connection.invoke("SendMessage", "community", currentSenderName, currentSenderRole, input.value, null);
+            input.value = "";
+        });
+
+        document.getElementById("btnSendSupport").addEventListener("click", () => {
+            const input = document.getElementById("supportInput");
+            const orderSelect = document.getElementById("supportOrderSelect");
+            if (!input.value.trim()) return;
+            connection.invoke("SendMessage", "support", currentSenderName, currentSenderRole, input.value, orderSelect.value || null);
+            input.value = "";
+        });
+    </script>
+}

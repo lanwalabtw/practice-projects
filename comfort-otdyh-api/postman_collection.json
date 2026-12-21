@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "КомфортОтдых REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3002" }],
+  "item": [
+    {
+      "name": "Статистика и здоровье",
+      "item": [
+        { "name": "Health check", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+        { "name": "Аналитика (stats)", "request": { "method": "GET", "url": "{{baseUrl}}/api/stats" } }
+      ]
+    },
+    {
+      "name": "Страны",
+      "item": [
+        { "name": "Список стран", "request": { "method": "GET", "url": "{{baseUrl}}/api/countries" } },
+        {
+          "name": "Создать страну",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Испания\",\n  \"code\": \"ES\",\n  \"visa_required\": true,\n  \"currency\": \"EUR\",\n  \"capital\": \"Мадрид\",\n  \"description\": \"Пляжный и экскурсионный отдых\"\n}" },
+            "url": "{{baseUrl}}/api/countries"
+          }
+        },
+        { "name": "Удалить страну", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/countries/9" } }
+      ]
+    },
+    {
+      "name": "Клиенты",
+      "item": [
+        { "name": "Список клиентов", "request": { "method": "GET", "url": "{{baseUrl}}/api/clients" } },
+        {
+          "name": "Добавить клиента",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"full_name\": \"Волкова Дарья Андреевна\",\n  \"email\": \"darya.v@example.ru\",\n  \"phone\": \"+7 (915) 777-88-99\",\n  \"passport_number\": \"75 8899001\",\n  \"birth_date\": \"1996-04-11\"\n}" },
+            "url": "{{baseUrl}}/api/clients"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Туры",
+      "item": [
+        { "name": "Список туров", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours" } },
+        { "name": "Поиск туров (до 150 000 ₽)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours?max_price=150000&sort=price_asc" } }
+      ]
+    },
+    {
+      "name": "Бронирования",
+      "item": [
+        { "name": "Список бронирований", "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings" } },
+        {
+          "name": "Создать бронирование",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"client_id\": 1,\n  \"tour_id\": 1,\n  \"people_count\": 2,\n  \"status\": \"confirmed\",\n  \"comment\": \"Ранний заезд\"\n}" },
+            "url": "{{baseUrl}}/api/bookings"
+          }
+        }
+      ]
+    }
+  ]
+}

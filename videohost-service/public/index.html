@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipWave — Сервис видеохостинга</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="logoBtn">
+      <div class="brand-icon">▶</div>
+      <span>Clip<strong>Wave</strong></span>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Поиск видеороликов или авторов..." />
+      <button id="searchBtn">🔍</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost hidden" id="navAdminBtn">🛡 Модерация</button>
+      <button class="btn primary hidden" id="openUploadBtn">+ Загрузить</button>
+      <div class="user-chip" id="userChip">
+        <span class="role-dot guest" id="roleDot"></span>
+        <span id="userName">Гость</span>
+        <span class="role-tag" id="userRole">гость</span>
+      </div>
+      <button class="btn outline" id="authBtn">Войти</button>
+      <button class="btn ghost hidden" id="logoutBtn">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- FEED VIEW -->
+    <section id="feedView">
+      <div class="chips" id="categoryChips"></div>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="adminView" class="hidden">
+      <div class="admin-head">
+        <div>
+          <h1>Панель администратора</h1>
+          <p class="muted">Просмотр всех видеороликов платформы и наложение ограничений</p>
+        </div>
+        <button class="btn outline" id="backToFeedBtn">← К ленте</button>
+      </div>
+      <div class="kpi-row" id="adminStats"></div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="adminTable">
+            <thead>
+              <tr><th>ID</th><th>Видеоролик</th><th>Автор</th><th>Просмотры / Оценки</th><th>Комментарии</th><th>Статус / Ограничение</th><th>Управление</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- WATCH MODAL -->
+  <div id="watchModal" class="backdrop hidden">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="wTitle">Видео</h3>
+        <button class="close-btn" onclick="closeModal('watchModal')">&times;</button>
+      </div>
+      <div class="watch-body">
+        <div id="wRestrictionBanner" class="restriction-banner hidden"></div>
+        <div class="player-wrap" id="wPlayerWrap"></div>
+        <div class="watch-meta">
+          <div>
+            <div class="w-sub" id="wMeta"></div>
+            <p class="w-desc" id="wDesc"></p>
+          </div>
+          <div class="reaction-bar">
+            <button class="react-btn" id="likeBtn">👍 <span id="likeCount">0</span></button>
+            <button class="react-btn" id="dislikeBtn">👎 <span id="dislikeCount">0</span></button>
+            <button class="btn danger sm hidden" id="deleteVideoBtn">Удалить</button>
+          </div>
+        </div>
+        <hr class="sep" />
+        <div class="comments-section">
+          <h4>Комментарии (<span id="wCommentsCount">0</span>)</h4>
+          <form id="commentForm" class="comment-form">
+            <input type="text" id="commentInput" placeholder="Напишите комментарий..." />
+            <button class="btn primary" type="submit">Отправить</button>
+          </form>
+          <p id="commentNotice" class="muted sm hidden"></p>
+          <div id="commentsList" class="comments-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="tabs">
+          <button class="tab active" data-auth="login">Вход</button>
+          <button class="tab" data-auth="register">Регистрация</button>
+        </div>
+        <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+      </div>
+      <form id="loginForm" class="modal-body">
+        <div class="field"><label>Email</label><input type="email" name="email" required placeholder="user@clipwave.local" /></div>
+        <div class="field"><label>Пароль</label><input type="password" name="password" required placeholder="••••••" /></div>
+        <button class="btn primary full" type="submit">Войти</button>
+        <div class="demo-creds">
+          <div><strong>Тестовые аккаунты:</strong></div>
+          <button type="button" class="quick-fill" onclick="fillLogin('admin@clipwave.local','admin123')">🛡 Админ: admin@clipwave.local / admin123</button>
+          <button type="button" class="quick-fill" onclick="fillLogin('user@clipwave.local','user123')">👤 Пользователь: user@clipwave.local / user123</button>
+        </div>
+      </form>
+      <form id="registerForm" class="modal-body hidden">
+        <div class="field"><label>Имя пользователя</label><input type="text" name="username" required minlength="2" placeholder="Анна К." /></div>
+        <div class="field"><label>Email</label><input type="email" name="email" required placeholder="anna@example.ru" /></div>
+        <div class="field"><label>Пароль (мин. 6 символов)</label><input type="password" name="password" required minlength="6" /></div>
+        <button class="btn primary full" type="submit">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div id="uploadModal" class="backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Загрузка видеоролика</h3>
+        <button class="close-btn" onclick="closeModal('uploadModal')">&times;</button>
+      </div>
+      <form id="uploadForm" class="modal-body">
+        <div class="field"><label>Название видео *</label><input type="text" name="title" required placeholder="Например: Обзор нового проекта" /></div>
+        <div class="field"><label>Категория</label>
+          <select name="category">
+            <option>Разное</option><option>Обучение</option><option>Путешествия</option><option>Творчество</option><option>Технологии</option><option>Игры</option>
+          </select>
+        </div>
+        <div class="field"><label>Описание</label><textarea name="description" rows="3" placeholder="О чём этот ролик?"></textarea></div>
+        <div class="field">
+          <label>Видеофайл (.mp4, .webm, .mov — до 120 МБ)</label>
+          <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,video/ogg,.mp4,.webm,.mov" />
+          <small class="muted">Можно не выбирать файл, чтобы опубликовать демонстрационный ролик с интерактивным плеером.</small>
+        </div>
+        <button class="btn primary full" type="submit" id="uploadSubmitBtn">Опубликовать видео</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESTRICTION MODAL (ADMIN) -->
+  <div id="restrictModal" class="backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Ограничения для видеоролика</h3>
+        <button class="close-btn" onclick="closeModal('restrictModal')">&times;</button>
+      </div>
+      <form id="restrictForm" class="modal-body">
+        <input type="hidden" name="video_id" />
+        <p class="muted" id="restrictVideoTitle"></p>
+        <div class="field">
+          <label>Тип ограничения</label>
+          <select name="restriction_type">
+            <option value="none">Без ограничений (открыт всем)</option>
+            <option value="warning">Предупреждение о контенте</option>
+            <option value="age_18">Возрастное ограничение 18+</option>
+            <option value="comments_disabled">Отключить комментарии</option>
+            <option value="blocked">Полностью заблокировать (скрыть)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Причина / комментарий модератора</label>
+          <textarea name="restriction_reason" rows="3" placeholder="Например: нарушение правил сообщества или маркировка 18+"></textarea>
+        </div>
+        <button class="btn primary full" type="submit">Сохранить ограничение</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

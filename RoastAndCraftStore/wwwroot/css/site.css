@@ -1,0 +1,131 @@
+:root {
+    --coffee-dark: #1e1612;
+    --coffee-brown: #3b261d;
+    --coffee-amber: #d49653;
+    --coffee-amber-hover: #c0813d;
+    --coffee-cream: #f8f5f1;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--coffee-cream);
+    color: #261d18;
+}
+
+.font-serif {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.demo-bar {
+    background-color: #140f0c;
+    color: #e5dcd3;
+}
+
+.btn-xs {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--coffee-brown);
+    color: var(--coffee-amber);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.brand-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--coffee-dark);
+}
+
+.brand-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: #8b7365;
+}
+
+.text-amber {
+    color: var(--coffee-amber) !important;
+}
+
+.bg-amber {
+    background-color: var(--coffee-amber) !important;
+}
+
+.btn-coffee {
+    background-color: var(--coffee-brown);
+    color: #fff;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-coffee:hover {
+    background-color: var(--coffee-dark);
+    color: var(--coffee-amber);
+}
+
+.btn-coffee-outline {
+    border: 1.5px solid var(--coffee-brown);
+    color: var(--coffee-brown);
+    background: transparent;
+}
+
+.btn-coffee-outline:hover {
+    background-color: var(--coffee-brown);
+    color: #fff;
+}
+
+.btn-amber {
+    background-color: var(--coffee-amber);
+    color: var(--coffee-dark);
+    border: none;
+}
+
+.btn-amber:hover {
+    background-color: var(--coffee-amber-hover);
+    color: #fff;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #1b120e 0%, #3a2419 100%);
+}
+
+.product-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(30, 22, 18, 0.12) !important;
+}
+
+.product-img {
+    height: 230px;
+    object-fit: cover;
+}
+
+.hover-amber:hover {
+    color: var(--coffee-amber) !important;
+}
+
+.site-footer {
+    background-color: var(--coffee-dark);
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-link:hover {
+    color: var(--coffee-amber);
+}

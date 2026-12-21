@@ -1,0 +1,24 @@
+# Node.js / Vite
+node_modules/
+dist/
+npm-debug.log*
+
+# .NET / Visual Studio (RoastAndCraftStore)
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# SQLite databases & user uploads
+*.db
+*.db-wal
+*.db-shm
+videohost-service/uploads/*
+!videohost-service/uploads/.gitkeep
+
+# OS & misc
+Thumbs.db
+.DS_Store
+__pycache__/
+*.pyc

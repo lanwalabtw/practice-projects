@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <linearGradient id="bg8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#24282b"/>
+      <stop offset="55%" stop-color="#9b8a78"/>
+      <stop offset="100%" stop-color="#e8dfd2"/>
+    </linearGradient>
+    <radialGradient id="orb8" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#e8dfd2" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e8dfd2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg8)"/>
+  <circle cx="940" cy="240" r="260" fill="url(#orb8)"/>
+  <circle cx="260" cy="600" r="190" fill="url(#orb8)" opacity="0.5"/>
+  <!-- Architectural arch -->
+  <path d="M740 760 L740 310 A180 180 0 0 1 1100 310 L1100 760 Z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="4"/>
+  <path d="M775 760 L775 320 A145 145 0 0 1 1065 320 L1065 760 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  <line x1="920" y1="175" x2="920" y2="760" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <line x1="775" y1="450" x2="1065" y2="450" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <!-- Stylized camera aperture -->
+  <g transform="translate(920, 410)">
+    <circle r="74" fill="rgba(22,16,14,0.42)" stroke="rgba(255,255,255,0.75)" stroke-width="3"/>
+    <circle r="50" fill="none" stroke="#e8dfd2" stroke-width="2.5" stroke-dasharray="14 8"/>
+    <circle r="22" fill="rgba(255,255,255,0.22)"/>
+  </g>
+  <!-- Editorial framing line -->
+  <rect x="44" y="44" width="1112" height="672" rx="18" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+  <text x="90" y="610" fill="rgba(255,255,255,0.85)" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="5">БИЗНЕС</text>
+  <text x="90" y="655" fill="#ffffff" font-family="Georgia, serif" font-size="38" font-weight="700">Коммерческая съёмка</text>
+</svg>

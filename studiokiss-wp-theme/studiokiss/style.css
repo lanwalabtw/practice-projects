@@ -1,0 +1,16 @@
+/*
+Theme Name: StudioKiss
+Theme URI: https://studiokiss.local/
+Author: StudioKiss Team
+Author URI: https://studiokiss.local/
+Description: Авторская адаптивная тема WordPress для премиальной фотостудии «StudioKiss». Включает анимированные баннеры галереи работ и интерьерных залов, онлайн-форму заказа мероприятия, каталог услуг с фильтрацией по категориям и пагинацией, а также полную адаптацию под мобильные устройства (от 375px), планшеты (от 768px) и десктопы (от 1366px).
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+Text Domain: studiokiss
+Tags: photography, portfolio, custom-menu, responsive-layout, full-width-template
+*/
+
+/* Основные стили подключены через assets/css/main.css */

@@ -1,0 +1,166 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Панель модератора и администратора";
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="font-serif fw-bold mb-1">Панель управления магазином</h1>
+            <p class="text-muted mb-0">
+                Ваша роль: <span class="badge bg-danger">@(isAdmin ? "Администратор (Полный доступ)" : "Модератор (Управление заказами и складом)")</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- 1. Управление заказами (Модератор + Админ) -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <h4 class="font-serif fw-bold mb-3"><i class="bi bi-box-seam text-amber me-2"></i>Заказы покупателей</h4>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>№ Заказа</th>
+                        <th>Покупатель</th>
+                        <th>Состав заказа</th>
+                        <th>Сумма</th>
+                        <th>Статус и адрес</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.Orders)
+                    {
+                        <tr>
+                            <td class="fw-bold">@o.OrderNumber<br /><small class="text-muted fw-normal">@o.CreatedAt.ToString("dd.MM HH:mm")</small></td>
+                            <td>
+                                <strong>@o.CustomerName</strong><br />
+                                <small class="text-muted">@o.Phone</small>
+                            </td>
+                            <td class="small">
+                                @foreach (var i in o.Items)
+                                {
+                                    <div>• @i.ProductName × @i.Quantity</div>
+                                }
+                                @if (!string.IsNullOrEmpty(o.Comment))
+                                {
+                                    <div class="text-amber mt-1">Комментарий: @o.Comment</div>
+                                }
+                            </td>
+                            <td class="fw-bold">@o.TotalAmount.ToString("N0") ₽<br /><small class="text-muted fw-normal">@o.PaymentMethod</small></td>
+                            <td>
+                                <form asp-action="UpdateOrder" method="post" class="d-flex flex-column gap-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="orderId" value="@o.Id" />
+                                    <select name="status" class="form-select form-select-sm">
+                                        @foreach (var st in new[] { "Новый", "Готовится", "В пути", "Доставлен", "Отменён" })
+                                        {
+                                            <option value="@st" selected="@(o.Status == st)">@st</option>
+                                        }
+                                    </select>
+                                    <input type="text" name="deliveryAddress" value="@o.DeliveryAddress" class="form-control form-control-sm" />
+                                    <input type="hidden" name="comment" value="@o.Comment" />
+                                    <button type="submit" class="btn btn-sm btn-coffee">Сохранить</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form asp-action="DeleteOrder" method="post" onsubmit="return confirm('Удалить заказ @o.OrderNumber?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="orderId" value="@o.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 2. Управление складом (проверка авто-скидки 30% при остатке < 3) -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <h4 class="font-serif fw-bold mb-3"><i class="bi bi-archive text-amber me-2"></i>Склад и автоматическая скидка 30% (при остатке &lt; 3)</h4>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Товар</th>
+                        <th>Базовая цена</th>
+                        <th>Текущая цена</th>
+                        <th>Остаток на складе</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Products)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@p.Name</td>
+                            <td>@p.BasePrice.ToString("N0") ₽</td>
+                            <td>
+                                @if (p.HasLowStockDiscount)
+                                {
+                                    <span class="fw-bold text-danger">@p.FinalPrice.ToString("N0") ₽ (-30%)</span>
+                                }
+                                else
+                                {
+                                    <span>@p.FinalPrice.ToString("N0") ₽</span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-action="UpdateStock" method="post" class="d-flex gap-2" style="max-width: 220px;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@p.Id" />
+                                    <input type="number" name="newStock" value="@p.StockQuantity" min="0" class="form-control form-control-sm" />
+                                    <button type="submit" class="btn btn-sm btn-outline-dark">ОК</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3. Управление ролями пользователей (ТОЛЬКО для Администратора) -->
+    @if (isAdmin)
+    {
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h4 class="font-serif fw-bold mb-3"><i class="bi bi-person-gear text-danger me-2"></i>Управление ролями пользователей (Только Admin)</h4>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Пользователь</th>
+                            <th>Email</th>
+                            <th>Текущая роль</th>
+                            <th>Назначить роль</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in Model.Users)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@u.FullName</td>
+                                <td>@u.Email</td>
+                                <td><span class="badge bg-dark">@u.Role</span></td>
+                                <td>
+                                    <form asp-action="ChangeRole" method="post" class="d-flex gap-2" style="max-width: 280px;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="targetUserId" value="@u.Id" />
+                                        <select name="newRole" class="form-select form-select-sm">
+                                            <option value="User" selected="@(u.Role == "User")">User (Покупатель)</option>
+                                            <option value="Moderator" selected="@(u.Role == "Moderator")">Moderator (Модератор)</option>
+                                            <option value="Admin" selected="@(u.Role == "Admin")">Admin (Администратор)</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-warning fw-semibold">Применить</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

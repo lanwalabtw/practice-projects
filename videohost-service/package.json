@@ -1,0 +1,12 @@
+{
+  "name": "clipwave-videohost",
+  "version": "1.0.0",
+  "description": "Сервис видеохостинга ClipWave с ролями (гость/пользователь/администратор), загрузкой видео, лайками, комментариями и модерацией",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

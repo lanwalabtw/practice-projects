@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudioKiss — Фотостудия (Интерактивное превью темы WordPress)</title>
+  <link rel="stylesheet" href="../studiokiss/assets/css/main.css" />
+  <style>
+    .preview-banner {
+      background: #2f231e; color: #f6e7d4; font-size: 12px; text-align: center; padding: 6px 12px;
+    }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">Интерактивное превью темы WordPress <strong>StudioKiss</strong> • Готовый архив для WP: <code>StudioKiss-WP-Theme.zip</code></div>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <div class="header-contacts">
+          <a href="tel:+74957891234">📞 +7 (495) 789-12-34</a>
+          <a href="mailto:hello@studiokiss.ru">✉ hello@studiokiss.ru</a>
+        </div>
+        <div class="header-socials" aria-label="Социальные сети">
+          <a href="#vk" class="soc-btn" title="VK">VK</a>
+          <a href="#tg" class="soc-btn" title="Telegram">TG</a>
+          <a href="#yt" class="soc-btn" title="YouTube">YT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <a class="brand" href="#" data-go="home">
+        <span class="brand-mark">SK</span>
+        <span class="brand-text">
+          <strong>StudioKiss</strong>
+          <small>Фотостудия</small>
+        </span>
+      </a>
+
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a data-go="home" class="active">Главная</a></li>
+          <li><a data-go="about">О нас</a></li>
+          <li><a data-go="gallery">Галерея работ</a></li>
+          <li><a data-go="order">Заказать мероприятие</a></li>
+          <li><a data-go="services">Наши услуги</a></li>
+          <li><a data-go="studios">Интерьерные студии</a></li>
+          <li><a data-go="contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- ==================== HOME ==================== -->
+    <div class="page-view active" id="view-home">
+      <!-- 1. Галерея работ — анимированный баннер -->
+      <section class="hero-slider" data-slider="gallery">
+        <div class="slides">
+          <div class="slide active" style="background-image:url('../studiokiss/assets/img/gallery-1.svg')">
+            <div class="slide-overlay">
+              <div class="container slide-content">
+                <span class="eyebrow">Галерея работ • Свадебные и романтические истории</span>
+                <h1>Кадры, к которым хочется возвращаться</h1>
+                <p>Нежный дневной свет, эстетика editorial и комфорт премиальной студии в сердце Москвы.</p>
+                <div class="slide-actions">
+                  <a href="#order-event" class="btn btn-primary">Заказать мероприятие</a>
+                  <a href="#" data-go="gallery" class="btn btn-light">Смотреть галерею</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide" style="background-image:url('../studiokiss/assets/img/gallery-2.svg')">
+            <div class="slide-overlay">
+              <div class="container slide-content">
+                <span class="eyebrow">Галерея работ • Fashion & Editorial</span>
+                <h1>Смелый стиль для вашего бренда и портфолио</h1>
+                <p>Профессиональный свет Profoto, циклорама и команда стилистов для журнального результата.</p>
+                <div class="slide-actions">
+                  <a href="#" data-go="services" class="btn btn-primary">Выбрать услугу</a>
+                  <a href="#" data-go="studios" class="btn btn-light">Интерьерные залы</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide" style="background-image:url('../studiokiss/assets/img/gallery-3.svg')">
+            <div class="slide-overlay">
+              <div class="container slide-content">
+                <span class="eyebrow">Галерея работ • Семейные истории</span>
+                <h1>Тепло и искренние эмоции без лишней суеты</h1>
+                <p>Уютные интерьеры с живыми цветами и мягкими оттенками для фотосессий с близкими.</p>
+                <div class="slide-actions">
+                  <a href="#order-event" class="btn btn-primary">Забронировать дату</a>
+                  <a href="#" data-go="about" class="btn btn-light">О студии</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="slider-arrow prev" aria-label="Предыдущий слайд">‹</button>
+        <button class="slider-arrow next" aria-label="Следующий слайд">›</button>
+        <div class="slider-dots"></div>
+      </section>
+
+      <!-- 2. Блок меню: О нас, Наши услуги, Контакты -->
+      <section class="quick-menu-section">
+        <div class="container">
+          <div class="quick-menu-grid">
+            <a class="quick-card" data-go="about">
+              <span class="qc-num">01</span>
+              <h3>О нас</h3>
+              <p>Философия, команда и оборудование фотостудии «StudioKiss».</p>
+              <span class="qc-link">Перейти →</span>
+            </a>
+            <a class="quick-card" data-go="services">
+              <span class="qc-num">02</span>
+              <h3>Наши услуги</h3>
+              <p>Портретные, свадебные, семейные и коммерческие съёмки.</p>
+              <span class="qc-link">Перейти →</span>
+            </a>
+            <a class="quick-card" data-go="contacts">
+              <span class="qc-num">03</span>
+              <h3>Контакты</h3>
+              <p>Адрес в центре Москвы, телефоны, режим работы и email.</p>
+              <span class="qc-link">Перейти →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Наши услуги (строго не более 3 услуг на главной) -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow dark">Прайс-лист</span>
+              <h2>Наши услуги</h2>
+            </div>
+            <a href="#" data-go="services" class="btn btn-outline">Все услуги и фильтры →</a>
+          </div>
+          <div class="services-grid cols-3" id="homeServicesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. Интерьерные студии — анимированный баннер -->
+      <section class="studios-banner-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow dark">Локации</span>
+              <h2>Интерьерные студии</h2>
+            </div>
+            <a href="#" data-go="studios" class="btn btn-outline">Все залы →</a>
+          </div>
+          <div class="studio-slider" data-slider="studios">
+            <div class="slides">
+              <div class="slide studio-slide active" style="background-image:url('../studiokiss/assets/img/studio-loft.svg')">
+                <div class="studio-caption">
+                  <div class="studio-price-pill">2 900 ₽ / час</div>
+                  <h3>Зал «Loft Sunlight»</h3>
+                  <p>90 м², панорамные арочные окна, белая циклорама, дубовый паркет и воздушная мебель bouclé.</p>
+                  <a href="#order-event" class="btn btn-primary sm">Забронировать зал</a>
+                </div>
+              </div>
+              <div class="slide studio-slide" style="background-image:url('../studiokiss/assets/img/studio-classic.svg')">
+                <div class="studio-caption">
+                  <div class="studio-price-pill">3 400 ₽ / час</div>
+                  <h3>Зал «Parisian Classic»</h3>
+                  <p>80 м², французская лепнина, мраморный камин, бархатный диван цвета пудры и хрустальная люстра.</p>
+                  <a href="#order-event" class="btn btn-primary sm">Забронировать зал</a>
+                </div>
+              </div>
+              <div class="slide studio-slide" style="background-image:url('../studiokiss/assets/img/studio-neon.svg')">
+                <div class="studio-caption">
+                  <div class="studio-price-pill">3 100 ₽ / час</div>
+                  <h3>Зал «Neon Pulse»</h3>
+                  <p>65 м², глубокий графитовый фон, RGB-трубки, дым-машина и глянцевый пол для клипов и fashion.</p>
+                  <a href="#order-event" class="btn btn-primary sm">Забронировать зал</a>
+                </div>
+              </div>
+            </div>
+            <button class="slider-arrow prev" aria-label="Предыдущая студия">‹</button>
+            <button class="slider-arrow next" aria-label="Следующая студия">›</button>
+            <div class="slider-dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Форма «Заказать мероприятие» -->
+      <section class="section order-section" id="order-event">
+        <div class="container order-grid">
+          <div class="order-info">
+            <span class="eyebrow">Бронирование</span>
+            <h2>Заказать мероприятие</h2>
+            <p>Оставьте заявку на фотосессию, свадьбу, корпоратив или аренду интерьерного зала. Наш менеджер свяжется с вами в течение 15 минут.</p>
+            <ul class="benefits">
+              <li>✓ Гибкий график съёмок с 08:00 до 23:00</li>
+              <li>✓ Бесплатная консультация по свету и образам</li>
+              <li>✓ Профессиональная техника Profoto и Canon R5</li>
+            </ul>
+          </div>
+          <form class="order-form" id="homeOrderForm">
+            <div class="order-msg"></div>
+            <div class="form-group">
+              <label>Мероприятие *</label>
+              <select name="event_type" required>
+                <option value="">Выберите тип мероприятия</option>
+                <option>Индивидуальная фотосессия</option>
+                <option>Свадебная / Love Story съёмка</option>
+                <option>Семейная фотосессия</option>
+                <option>Коммерческая / бренд-съёмка</option>
+                <option>Аренда интерьерного зала</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ФИО *</label><input type="text" name="full_name" required placeholder="Иванова Анна Сергеевна" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Телефон *</label><input type="tel" name="phone" required placeholder="+7 (999) 123-45-67" /></div>
+              <div class="form-group"><label>Электронная почта *</label><input type="email" name="email" required placeholder="anna@example.ru" /></div>
+            </div>
+            <div class="form-group"><label>Предполагаемая дата *</label><input type="date" name="event_date" required /></div>
+            <button type="submit" class="btn btn-primary btn-block">Отправить</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ABOUT ==================== -->
+    <div class="page-view" id="view-about">
+      <section class="page-hero"><div class="container"><span class="eyebrow">О фотостудии</span><h1>О нас</h1></div></section>
+      <section class="section">
+        <div class="container about-grid">
+          <div class="about-photo"><img src="../studiokiss/assets/img/about-studio.svg" alt="Команда StudioKiss" /></div>
+          <div class="about-text">
+            <h2>Искусство живого света и искренних кадров</h2>
+            <p>Фотостудия <strong>«StudioKiss»</strong> — творческое пространство площадью 235 м² в центре Москвы для портретных, свадебных, семейных и коммерческих съёмок.</p>
+            <p>За 6 лет работы мы провели более 4 800 фотосессий для частных клиентов, модных брендов и глянцевых журналов.</p>
+            <div class="stats-mini">
+              <div><strong>235 м²</strong><span>3 интерьерных зала</span></div>
+              <div><strong>4 800+</strong><span>проведённых съёмок</span></div>
+              <div><strong>6 лет</strong><span>опыта на рынке</span></div>
+            </div>
+            <a href="#" data-go="order" class="btn btn-primary">Забронировать съёмку</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SERVICES (FILTERS + PAGINATION) ==================== -->
+    <div class="page-view" id="view-services">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Каталог</span><h1>Наши услуги</h1><p>Фильтрация по категориям и пагинация.</p></div></section>
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar" id="serviceFilters"></div>
+          <div class="services-grid cols-2" id="servicesCatalog"></div>
+          <nav class="pagination" id="servicePagination"></nav>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== GALLERY ==================== -->
+    <div class="page-view" id="view-gallery">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Портфолио</span><h1>Галерея работ</h1></div></section>
+      <section class="section"><div class="container services-grid cols-3" id="galleryGrid"></div></section>
+    </div>
+
+    <!-- ==================== STUDIOS ==================== -->
+    <div class="page-view" id="view-studios">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Локации</span><h1>Интерьерные студии</h1></div></section>
+      <section class="section"><div class="container services-grid cols-3" id="studiosGrid"></div></section>
+    </div>
+
+    <!-- ==================== ORDER ==================== -->
+    <div class="page-view" id="view-order">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Онлайн-заявка</span><h1>Заказать мероприятие</h1></div></section>
+      <section class="section order-section">
+        <div class="container order-grid">
+          <div class="order-info">
+            <h2>Расскажите о вашей идее</h2>
+            <p>Подберём оптимальный зал, световую схему и команду под ваш бюджет и дату.</p>
+          </div>
+          <form class="order-form" id="pageOrderForm">
+            <div class="order-msg"></div>
+            <div class="form-group">
+              <label>Мероприятие *</label>
+              <select name="event_type" required>
+                <option value="">Выберите тип мероприятия</option>
+                <option>Индивидуальная фотосессия</option>
+                <option>Свадебная / Love Story съёмка</option>
+                <option>Семейная фотосессия</option>
+                <option>Коммерческая съёмка</option>
+                <option>Аренда зала</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ФИО *</label><input type="text" name="full_name" required placeholder="Иванова Анна Сергеевна" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Телефон *</label><input type="tel" name="phone" required placeholder="+7 (999) 123-45-67" /></div>
+              <div class="form-group"><label>Электронная почта *</label><input type="email" name="email" required placeholder="anna@example.ru" /></div>
+            </div>
+            <div class="form-group"><label>Предполагаемая дата *</label><input type="date" name="event_date" required /></div>
+            <button type="submit" class="btn btn-primary btn-block">Отправить</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CONTACTS ==================== -->
+    <div class="page-view" id="view-contacts">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Связь с нами</span><h1>Контакты</h1></div></section>
+      <section class="section">
+        <div class="container contacts-grid">
+          <div class="contact-card">
+            <h2>Фотостудия «StudioKiss»</h2>
+            <p>Мы находимся в 5 минутах ходьбы от станции метро «Парк культуры».</p>
+            <ul class="contact-list">
+              <li><strong>Адрес:</strong> 119021, г. Москва, ул. Остоженка, д. 25, стр. 2</li>
+              <li><strong>Телефон:</strong> <a href="tel:+74957891234">+7 (495) 789-12-34</a></li>
+              <li><strong>WhatsApp:</strong> <a href="tel:+79251112233">+7 (925) 111-22-33</a></li>
+              <li><strong>Email:</strong> <a href="mailto:hello@studiokiss.ru">hello@studiokiss.ru</a></li>
+              <li><strong>Режим работы:</strong> Ежедневно 08:00–23:00</li>
+            </ul>
+          </div>
+          <div class="map-placeholder">
+            <div class="map-pin">📍</div>
+            <h3>ул. Остоженка, д. 25, стр. 2</h3>
+            <p>г. Москва, м. Парк культуры</p>
+            <a href="#" data-go="order" class="btn btn-primary sm">Записаться на визит</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand footer-brand">
+          <span class="brand-mark">SK</span>
+          <span class="brand-text"><strong>StudioKiss</strong><small>Фотостудия</small></span>
+        </div>
+        <p class="footer-copy">Авторские интерьерные залы, естественный и импульсный свет, команда профессиональных фотографов.</p>
+        <div class="header-socials"><a class="soc-btn">VK</a><a class="soc-btn">TG</a><a class="soc-btn">YT</a></div>
+      </div>
+      <div class="footer-col">
+        <h3>Навигация</h3>
+        <ul class="footer-menu">
+          <li><a href="#" data-go="home">Главная</a></li>
+          <li><a href="#" data-go="about">О нас</a></li>
+          <li><a href="#" data-go="gallery">Галерея работ</a></li>
+          <li><a href="#" data-go="order">Заказать мероприятие</a></li>
+          <li><a href="#" data-go="services">Наши услуги</a></li>
+          <li><a href="#" data-go="studios">Интерьерные студии</a></li>
+          <li><a href="#" data-go="contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Реквизиты организации</h3>
+        <ul class="requisites">
+          <li><strong>ООО «СтудиоКисс»</strong></li>
+          <li>ИНН: 7704891234 / КПП: 770401001</li>
+          <li>ОГРН: 1217700456789</li>
+          <li>119021, г. Москва, ул. Остоженка, д. 25, стр. 2</li>
+          <li>+7 (495) 789-12-34 • hello@studiokiss.ru</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2026 Фотостудия «StudioKiss». Все права защищены.</div></div>
+  </footer>
+
+  <script src="../studiokiss/assets/js/main.js"></script>
+  <script>
+    const servicesData = [
+      { title: 'Портретная фотосессия', cat: 'Портрет', price: '6 500 ₽', img: 'service-portrait.svg', desc: 'Индивидуальная съёмка с постановкой света, стилистом и ретушью 15 кадров.' },
+      { title: 'Свадебная Love Story', cat: 'Свадьба', price: '14 900 ₽', img: 'service-wedding.svg', desc: 'Романтическая съёмка пары в зале Loft или Classic, 40 обработанных кадров.' },
+      { title: 'Коммерческая съёмка бренда', cat: 'Бизнес', price: '11 500 ₽', img: 'service-commercial.svg', desc: 'Предметная и имиджевая фотосъёмка товаров, косметики и лукбуков.' },
+      { title: 'Семейная фотоистория', cat: 'Семья', price: '8 900 ₽', img: 'gallery-3.svg', desc: 'Тёплая уютная съёмка для всей семьи в светлых декорациях.' },
+      { title: 'Fashion & Lookbook', cat: 'Портрет', price: '16 000 ₽', img: 'gallery-2.svg', desc: 'Журнальная съёмка для дизайнеров и моделей с импульсным светом.' },
+      { title: 'Репортаж мероприятия', cat: 'События', price: '12 000 ₽', img: 'gallery-1.svg', desc: 'Фотосопровождение презентаций, дней рождений и корпоративных вечеров.' },
+      { title: 'Бизнес-портрет руководителя', cat: 'Бизнес', price: '7 200 ₽', img: 'about-studio.svg', desc: 'Статусные кадры для резюме, пресс-релизов и сайта компании.' },
+      { title: 'Фотосессия беременности', cat: 'Семья', price: '9 500 ₽', img: 'studio-classic.svg', desc: 'Нежная съёмка в пастельных оттенках с шёлковыми тканями.' },
+    ];
+    const studiosData = [
+      { title: 'Зал «Loft Sunlight»', price: '2 900 ₽ / час', img: 'studio-loft.svg', desc: '90 м², арочные окна, циклорама, паркет и мебель bouclé.' },
+      { title: 'Зал «Parisian Classic»', price: '3 400 ₽ / час', img: 'studio-classic.svg', desc: '80 м², лепнина, камин, бархатный диван и люстра.' },
+      { title: 'Зал «Neon Pulse»', price: '3 100 ₽ / час', img: 'studio-neon.svg', desc: '65 м², графитовый фон, RGB-трубки и глянцевый пол.' },
+    ];
+    const galleryData = [
+      { img: 'gallery-1.svg', title: 'Свадебный портрет', tag: 'Свадьба' },
+      { img: 'gallery-2.svg', title: 'Editorial Fashion', tag: 'Портрет' },
+      { img: 'gallery-3.svg', title: 'Семейное утро', tag: 'Семья' },
+      { img: 'service-portrait.svg', title: 'Студийный образ', tag: 'Портрет' },
+      { img: 'service-wedding.svg', title: 'Love Story в белом', tag: 'Свадьба' },
+      { img: 'service-commercial.svg', title: 'Предметная эстетика', tag: 'Бизнес' },
+    ];
+
+    // Строго 3 услуги на главной
+    document.getElementById('homeServicesGrid').innerHTML = servicesData.slice(0, 3).map((s) => `
+      <article class="service-card">
+        <div class="service-img"><img src="../studiokiss/assets/img/${s.img}" alt="${s.title}" /></div>
+        <div class="service-body">
+          <h3>${s.title}</h3>
+          <div class="service-price">${s.price}</div>
+          <a class="btn btn-outline sm" href="#" data-go="services">Подробнее</a>
+        </div>
+      </article>`).join('');
+
+    document.getElementById('galleryGrid').innerHTML = galleryData.map((g) => `
+      <figure class="gallery-tile">
+        <img src="../studiokiss/assets/img/${g.img}" alt="${g.title}" />
+        <figcaption><strong>${g.title}</strong><span>${g.tag}</span></figcaption>
+      </figure>`).join('');
+
+    document.getElementById('studiosGrid').innerHTML = studiosData.map((st) => `
+      <article class="service-card">
+        <div class="service-img"><img src="../studiokiss/assets/img/${st.img}" alt="${st.title}" /></div>
+        <div class="service-body">
+          <h3>${st.title}</h3>
+          <p>${st.desc}</p>
+          <div class="service-price">${st.price}</div>
+          <a class="btn btn-primary sm" href="#" data-go="order">Забронировать</a>
+        </div>
+      </article>`).join('');
+
+    // Фильтрация + пагинация услуг
+    const cats = ['Все', ...new Set(servicesData.map((s) => s.cat))];
+    let activeCat = 'Все', curPage = 1;
+    const perPage = 4;
+
+    function renderServices() {
+      document.getElementById('serviceFilters').innerHTML = cats.map((c) =>
+        `<button class="filter-pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+      const filtered = servicesData.filter((s) => activeCat === 'Все' || s.cat === activeCat);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      curPage = Math.min(curPage, totalPages);
+      const slice = filtered.slice((curPage - 1) * perPage, curPage * perPage);
+      document.getElementById('servicesCatalog').innerHTML = slice.map((s) => `
+        <article class="service-card">
+          <div class="service-img"><img src="../studiokiss/assets/img/${s.img}" alt="${s.title}" /></div>
+          <div class="service-body">
+            <span class="cat-badge">${s.cat}</span>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+            <div class="service-foot">
+              <span class="service-price">${s.price}</span>
+              <a class="btn btn-primary sm" href="#" data-go="order">Заказать</a>
+            </div>
+          </div>
+        </article>`).join('');
+      document.getElementById('servicePagination').innerHTML = totalPages > 1
+        ? Array.from({ length: totalPages }, (_, i) =>
+            `<button class="page-num ${i + 1 === curPage ? 'active' : ''}" onclick="setPg(${i + 1})">${i + 1}</button>`
+          ).join('')
+        : '';
+    }
+    window.setCat = (c) => { activeCat = c; curPage = 1; renderServices(); };
+    window.setPg = (p) => { curPage = p; renderServices(); };
+    renderServices();
+
+    // SPA navigation
+    function goPage(id) {
+      document.querySelectorAll('.page-view').forEach((v) => v.classList.toggle('active', v.id === `view-${id}`));
+      document.querySelectorAll('.nav-list a').forEach((a) => a.classList.toggle('active', a.dataset.go === id));
+      document.getElementById('mainNav')?.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-go]');
+      if (target) { e.preventDefault(); goPage(target.dataset.go); }
+    });
+
+    // Forms
+    ['homeOrderForm', 'pageOrderForm'].forEach((fid) => {
+      document.getElementById(fid).addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const box = e.target.querySelector('.order-msg');
+        box.innerHTML = `<div class="alert-success">Спасибо, ${fd.get('full_name')}! Заявка на «${fd.get('event_type')}» (${fd.get('event_date')}) успешно принята.</div>`;
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>

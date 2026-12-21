@@ -1,0 +1,78 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Оформление заказа";
+}
+
+<div class="container py-4">
+    <h1 class="font-serif fw-bold mb-4">Оформление заказа</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <form asp-action="Checkout" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CustomerName" class="form-label fw-semibold">Имя получателя *</label>
+                        <input asp-for="CustomerName" class="form-control" placeholder="Иван Петров" />
+                        <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Phone" class="form-label fw-semibold">Телефон *</label>
+                        <input asp-for="Phone" class="form-control" placeholder="+7 (999) 000-00-00" />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DeliveryAddress" class="form-label fw-semibold">Адрес доставки *</label>
+                        <input asp-for="DeliveryAddress" class="form-control" placeholder="Город, улица, дом, квартира" />
+                        <span asp-validation-for="DeliveryAddress" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PaymentMethod" class="form-label fw-semibold">Способ оплаты *</label>
+                        <select asp-for="PaymentMethod" class="form-select">
+                            <option value="Картой онлайн">Картой онлайн</option>
+                            <option value="СБП (QR-код)">СБП (Быстрый платёж)</option>
+                            <option value="Картой или наличными курьеру">Картой или наличными курьеру</option>
+                        </select>
+                        <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Comment" class="form-label fw-semibold">Комментарий к заказу (помол, код домофона)</label>
+                        <textarea asp-for="Comment" rows="3" class="form-control" placeholder="Например: нужен помол под воронку V60"></textarea>
+                        <span asp-validation-for="Comment" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-coffee btn-lg w-100 rounded-pill">
+                        Подтвердить и оплатить @Model.Cart.TotalPrice.ToString("N0") ₽
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-light">
+                <h5 class="fw-bold mb-3">Состав заказа</h5>
+                @foreach (var item in Model.Cart.Items)
+                {
+                    <div class="d-flex justify-content-between small py-2 border-bottom">
+                        <span>@item.ProductName × <strong>@item.Quantity</strong></span>
+                        <span class="fw-semibold">@item.LineTotal.ToString("N0") ₽</span>
+                    </div>
+                }
+                <div class="d-flex justify-content-between fs-5 fw-bold mt-3">
+                    <span>Итого:</span>
+                    <span class="text-amber">@Model.Cart.TotalPrice.ToString("N0") ₽</span>
+                </div>
+                <p class="small text-muted mt-3 mb-0">
+                    <i class="bi bi-shield-check text-success me-1"></i>
+                    Заказ создаётся атомарно: товары резервируются на складе, а корзина автоматически очищается.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

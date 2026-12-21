@@ -1,0 +1,105 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Личный кабинет";
+}
+
+<div class="container py-4">
+    <!-- Карточка профиля и привилегий -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-dark text-white">
+        <div class="row align-items-center g-3">
+            <div class="col-md-7">
+                <span class="badge bg-amber text-dark mb-2">СТАТУС: @Model.User.LoyaltyTier.ToUpper()</span>
+                <h2 class="font-serif fw-bold mb-1">@Model.User.FullName</h2>
+                <p class="text-white-50 mb-0">@Model.User.Email • @Model.User.Phone • Роль: <strong>@Model.User.Role</strong></p>
+            </div>
+            <div class="col-md-5 text-md-end">
+                <div class="p-3 rounded-4 bg-white bg-opacity-10 d-inline-block text-start">
+                    <div class="small text-white-50">Бонусный баланс</div>
+                    <div class="fs-3 fw-bold text-amber">@Model.User.BonusPoints баллов</div>
+                    <div class="small text-white-50">Привилегия: бесплатный помол и 5% кэшбэк</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Уведомления с кнопкой "Прочитать одно уведомление" -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h4 class="font-serif fw-bold mb-3">
+                    <i class="bi bi-bell-fill text-amber me-2"></i>Уведомления
+                </h4>
+
+                @if (!Model.Notifications.Any())
+                {
+                    <p class="text-muted small">Уведомлений пока нет.</p>
+                }
+
+                @foreach (var n in Model.Notifications)
+                {
+                    <div class="p-3 rounded-3 mb-3 border @(n.IsRead ? "bg-light text-muted" : "bg-warning bg-opacity-10 border-warning")">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <strong class="small">@n.Title</strong>
+                            <small class="text-muted">@n.CreatedAt.ToString("dd.MM HH:mm")</small>
+                        </div>
+                        <p class="small my-2">@n.Message</p>
+                        @if (!n.IsRead)
+                        {
+                            <form asp-action="ReadNotification" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@n.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-dark rounded-pill">
+                                    <i class="bi bi-check2 me-1"></i>Прочитать уведомление
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Прочитано</span>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- История заказов -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="font-serif fw-bold mb-0"><i class="bi bi-receipt text-amber me-2"></i>История заказов</h4>
+                    <a asp-controller="Store" asp-action="Chat" class="btn btn-sm btn-outline-secondary rounded-pill">
+                        Написать в поддержку
+                    </a>
+                </div>
+
+                @if (!Model.Orders.Any())
+                {
+                    <p class="text-muted">У вас пока нет оформленных заказов.</p>
+                }
+
+                @foreach (var o in Model.Orders)
+                {
+                    <div class="border rounded-4 p-3 mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                            <div>
+                                <strong class="fs-6">Заказ @o.OrderNumber</strong>
+                                <span class="text-muted small ms-2">от @o.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                            <span class="badge bg-amber text-dark px-3 py-2">@o.Status</span>
+                        </div>
+                        <ul class="small text-muted mb-2">
+                            @foreach (var item in o.Items)
+                            {
+                                <li>@item.ProductName — @item.Quantity шт. × @item.UnitPrice.ToString("N0") ₽</li>
+                            }
+                        </ul>
+                        <div class="d-flex justify-content-between small pt-2 border-top">
+                            <span>Оплата: <strong>@o.PaymentMethod</strong> | Адрес: @o.DeliveryAddress</span>
+                            <strong class="fs-6">@o.TotalAmount.ToString("N0") ₽</strong>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

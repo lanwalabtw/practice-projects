@@ -1,0 +1,147 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "КомфортОтдых — REST API",
+    "version": "1.0.0",
+    "description": "Информационная система для администрирования туристической компании «КомфортОтдых»: учёт стран, клиентов, туров и бронирований."
+  },
+  "servers": [
+    { "url": "http://localhost:3002", "description": "Локальный сервер разработки" }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": { "summary": "Проверка состояния сервиса", "responses": { "200": { "description": "OK" } } }
+    },
+    "/api/stats": {
+      "get": { "summary": "Сводная аналитика компании", "responses": { "200": { "description": "Статистика по странам, клиентам, турам и выручке" } } }
+    },
+    "/api/countries": {
+      "get": {
+        "summary": "Список стран",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "visa_required", "in": "query", "schema": { "type": "integer", "enum": [0, 1] } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Постраничный список стран" } }
+      },
+      "post": {
+        "summary": "Добавить страну",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CountryInput" } } }
+        },
+        "responses": { "201": { "description": "Страна создана" }, "400": { "description": "Ошибка валидации" }, "409": { "description": "Конфликт уникальности" } }
+      }
+    },
+    "/api/countries/{id}": {
+      "get": { "summary": "Получить страну и её туры", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK" }, "404": { "description": "Не найдено" } } },
+      "put": { "summary": "Обновить страну", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Обновлено" } } },
+      "delete": { "summary": "Удалить страну", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Удалено" }, "409": { "description": "Есть связанные туры" } } }
+    },
+    "/api/clients": {
+      "get": { "summary": "Список клиентов", "parameters": [{ "name": "q", "in": "query", "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" } } },
+      "post": {
+        "summary": "Добавить клиента",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ClientInput" } } } },
+        "responses": { "201": { "description": "Клиент создан" } }
+      }
+    },
+    "/api/clients/{id}": {
+      "get": { "summary": "Карточка клиента с историей бронирований", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Обновить клиента", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Обновлено" } } },
+      "delete": { "summary": "Удалить клиента", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Удалено" } } }
+    },
+    "/api/tours": {
+      "get": {
+        "summary": "Список туров",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "country_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } },
+          { "name": "min_price", "in": "query", "schema": { "type": "number" } },
+          { "name": "max_price", "in": "query", "schema": { "type": "number" } },
+          { "name": "sort", "in": "query", "schema": { "type": "string", "enum": ["price_asc", "price_desc", "date_asc", "date_desc", "newest"] } }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "Создать тур",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TourInput" } } } },
+        "responses": { "201": { "description": "Тур создан" } }
+      }
+    },
+    "/api/tours/{id}": {
+      "get": { "summary": "Карточка тура с бронированиями", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Обновить тур", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Обновлено" } } },
+      "delete": { "summary": "Удалить тур", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Удалено" } } }
+    },
+    "/api/bookings": {
+      "get": { "summary": "Список бронирований", "responses": { "200": { "description": "OK" } } },
+      "post": {
+        "summary": "Создать бронирование (атомарно резервирует места в туре)",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BookingInput" } } } },
+        "responses": { "201": { "description": "Бронирование создано" }, "409": { "description": "Недостаточно мест" } }
+      }
+    },
+    "/api/bookings/{id}": {
+      "patch": { "summary": "Изменить статус или кол-во туристов в бронировании", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Обновлено" } } },
+      "delete": { "summary": "Удалить бронирование (возвращает места)", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Удалено" } } }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CountryInput": {
+        "type": "object",
+        "required": ["name", "code"],
+        "properties": {
+          "name": { "type": "string", "example": "Испания" },
+          "code": { "type": "string", "example": "ES" },
+          "visa_required": { "type": "boolean", "example": true },
+          "currency": { "type": "string", "example": "EUR" },
+          "capital": { "type": "string", "example": "Мадрид" },
+          "description": { "type": "string", "example": "Средиземноморские курорты и Барселона." }
+        }
+      },
+      "ClientInput": {
+        "type": "object",
+        "required": ["full_name", "email", "phone", "passport_number"],
+        "properties": {
+          "full_name": { "type": "string", "example": "Соколов Игорь Дмитриевич" },
+          "email": { "type": "string", "example": "sokolov@example.ru" },
+          "phone": { "type": "string", "example": "+7 (999) 123-45-67" },
+          "passport_number": { "type": "string", "example": "75 9988776" },
+          "birth_date": { "type": "string", "example": "1991-09-12" }
+        }
+      },
+      "TourInput": {
+        "type": "object",
+        "required": ["title", "country_id", "price", "duration_days", "start_date", "end_date"],
+        "properties": {
+          "title": { "type": "string", "example": "Солнечный Кемер" },
+          "country_id": { "type": "integer", "example": 1 },
+          "city": { "type": "string", "example": "Кемер" },
+          "price": { "type": "number", "example": 92000 },
+          "duration_days": { "type": "integer", "example": 7 },
+          "start_date": { "type": "string", "example": "2027-08-01" },
+          "end_date": { "type": "string", "example": "2027-08-08" },
+          "max_participants": { "type": "integer", "example": 15 },
+          "hotel_name": { "type": "string", "example": "Maxx Royal 5*" },
+          "meal_plan": { "type": "string", "example": "Ultra All Inclusive" }
+        }
+      },
+      "BookingInput": {
+        "type": "object",
+        "required": ["client_id", "tour_id", "people_count"],
+        "properties": {
+          "client_id": { "type": "integer", "example": 1 },
+          "tour_id": { "type": "integer", "example": 1 },
+          "people_count": { "type": "integer", "example": 2 },
+          "status": { "type": "string", "enum": ["pending", "confirmed", "paid", "cancelled"], "example": "confirmed" },
+          "comment": { "type": "string", "example": "Семейный номер" }
+        }
+      }
+    }
+  }
+}
